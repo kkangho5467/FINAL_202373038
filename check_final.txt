@@ -1,0 +1,9 @@
+1. README: PASS - 문제 문장이 있고 빈칸 표시가 없다
+2. 데이터: PASS - data/clean.csv 589줄 (100줄 이상이어야 한다)
+3. 코드 문법: PASS - 4개 파일 문법 이상 없음
+4. 실행 증거: PASS - train_log.txt 가 train.py, clean.py, data/clean.csv 보다 나중에 만들어졌다
+5. 틀린 사례: PASS - results/wrong_examples.csv 있음
+6. 비밀키: PASS - 비밀키 줄 없음
+7. 개인정보: PASS - 열 이름에 개인정보 단어가 없고, 휴대폰·이메일 형태의 값이 없다
+8. AI 기록: PASS - 빈칸 표시 없음
+FAIL 0개
