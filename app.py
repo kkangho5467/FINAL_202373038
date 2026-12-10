@@ -77,7 +77,7 @@ impossible = [
 ]
 if impossible:
     st.error("있을 수 없는 값이라 예측하지 않는다: " + ", ".join(impossible)
-             + ". 거치대수는 1개 이상, 강수량과 풍속은 0 이상, 기온은 -50~50도 안에서 넣는다.")
+             + ". 거치대수는 1개 이상, 강수량과 풍속은 0 이상, 기온은 -50\\~50도 안에서 넣는다.")
     st.stop()
 
 # 2) 배운 범위 밖의 값은 경고한다
@@ -95,9 +95,9 @@ st.subheader("예측")
 st.metric("예측한 대여 수준", label)
 st.write(f"'많음'일 확률 {prob:.1%}")
 if outside:
-    st.warning("훈련 데이터에서 배운 범위 밖의 값이 있어 이 답을 믿기 어렵다: " + "; ".join(outside))
+    st.warning(("훈련 데이터에서 배운 범위 밖의 값이 있어 이 답을 믿기 어렵다: " + "; ".join(outside)).replace("~", "\\~"))
 
 st.caption(f"모델: {bundle['model_name']} · 테스트 정확도 {bundle['test_accuracy']:.3f} (가상 데이터 기준)")
 with st.expander("이 화면의 한계"):
     for line in APP_LIMITS:
-        st.write("- " + line)
+        st.write("- " + line.replace("~", "\\~"))  # ~ 가 취소선이 되지 않게
